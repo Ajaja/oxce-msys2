@@ -43,10 +43,10 @@ jobs:
             mingw-w64-ucrt-x86_64-pkgconf
             mingw-w64-ucrt-x86_64-cmake
             mingw-w64-ucrt-x86_64-ninja
-            mingw-w64-ucrt-x86_64-SDL
-            mingw-w64-ucrt-x86_64-SDL_image
-            mingw-w64-ucrt-x86_64-SDL_gfx
-            mingw-w64-ucrt-x86_64-SDL_mixer            
+            mingw-w64-ucrt-x86_64-sdl12-compat
+            mingw-w64-ucrt-x86_64-sdl-image
+            mingw-w64-ucrt-x86_64-sdl-gfx
+            mingw-w64-ucrt-x86_64-sdl-mixer
 
       - name: Extract version info
         id: version
@@ -77,7 +77,7 @@ jobs:
           pacman -U --noconfirm  *.pkg.tar.zst
           cd ..
 
-          cd mingw-w64-SDL_mixer
+          cd mingw-w64-sdl-mixer
           sed -i 's|--enable-shared|--disable-shared CFLAGS="-DFLAC__NO_DLL -DMIKMOD_STATIC -Wno-error=incompatible-pointer-types" LIBS="-lvorbis -logg"|' PKGBUILD
           MINGW_ARCH=ucrt64 makepkg-mingw -sCLf --noconfirm
           pacman -U --noconfirm  *.pkg.tar.zst 
